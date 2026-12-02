@@ -26,9 +26,16 @@ export async function refreshInstalledBrowserCache() {
         debug('Cache directory does not exist: %s', PUPPETEER_CACHE_DIR);
         return [];
     }
-    let tempInstalledBrowsers = await getInstalledBrowsers({
-        cacheDir: PUPPETEER_CACHE_DIR
-    });
+    let tempInstalledBrowsers;
+    try {
+        tempInstalledBrowsers = await getInstalledBrowsers({
+            cacheDir: PUPPETEER_CACHE_DIR
+        });
+    }
+    catch (error) {
+        debug('Failed to get installed browsers: %O', error);
+        tempInstalledBrowsers = [];
+    }
     // Filter out browsers with missing executable paths
     tempInstalledBrowsers = tempInstalledBrowsers.filter((browser) => fs.existsSync(browser.executablePath) &&
         fs.statSync(browser.executablePath).isFile());

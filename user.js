@@ -1,4 +1,3 @@
-/* eslint-disable unicorn/no-top-level-assignment-in-function */
 import hasPackage from '@cityssm/has-package';
 let browsersLoaded = false;
 let chromeBrowsers = [];
@@ -20,7 +19,6 @@ async function loadUserBrowsers() {
      */
     const fallbackFirefoxBrowsers = await getInstalledWebBrowsers('firefox');
     firefoxBrowsers = fallbackFirefoxBrowsers;
-    // eslint-disable-next-line require-atomic-updates
     browsersLoaded = true;
 }
 /**

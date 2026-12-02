@@ -1,5 +1,3 @@
-/* eslint-disable unicorn/no-top-level-assignment-in-function */
-
 import hasPackage from '@cityssm/has-package'
 import type { InstalledWebBrowser } from '@cityssm/web-browser-info'
 
@@ -35,7 +33,6 @@ async function loadUserBrowsers(): Promise<void> {
 
   firefoxBrowsers = fallbackFirefoxBrowsers
 
-  // eslint-disable-next-line require-atomic-updates
   browsersLoaded = true
 }
 
