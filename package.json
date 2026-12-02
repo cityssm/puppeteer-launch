@@ -1,25 +1,10 @@
 {
   "name": "@cityssm/puppeteer-launch",
-  "version": "9.0.0",
+  "version": "9.1.0",
   "description": "Launch Puppeteer, falling back to system browsers when the cached ones aren't working or aren't available.",
-  "keywords": [
-    "chrome",
-    "chromium",
-    "firefox",
-    "puppeteer",
-    "web-browser"
-  ],
-  "homepage": "https://github.com/cityssm/puppeteer-launch#readme",
-  "bugs": {
-    "url": "https://github.com/cityssm/puppeteer-launch/issues"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/cityssm/puppeteer-launch.git"
-  },
   "license": "MIT",
+  "repository": "github:cityssm/puppeteer-launch",
   "author": "The Corporation of the City of Sault Ste. Marie",
-  "sideEffects": false,
   "type": "module",
   "exports": {
     ".": "./index.js",
@@ -31,6 +16,17 @@
     "install-chrome": "./installChrome.js",
     "install-firefox": "./installFirefox.js"
   },
+  "sideEffects": false,
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "coverage": "c8 --reporter=lcov --reporter=text --reporter=text-summary node --env-file=\".dev.env\" --test \"test/*.test.js\"",
+    "install:chrome": "node ./installChrome.js",
+    "install:firefox": "node ./installFirefox.js",
+    "test": "node --env-file=\".dev.env\" --test \"test/*.test.js\"",
+    "test:globalBrowser": "node --env-file=\".dev.env\" --test \"test/globalBrowser.test.js\""
+  },
   "files": [
     "cache.*",
     "debug.config.*",
@@ -41,18 +37,13 @@
     "installFirefox.*",
     "user.*"
   ],
-  "scripts": {
-    "coverage": "c8 --reporter=lcov --reporter=text --reporter=text-summary node --env-file=\".dev.env\" --test \"test/*.test.js\"",
-    "install:chrome": "node ./installChrome.js",
-    "install:firefox": "node ./installFirefox.js",
-    "test": "node --env-file=\".dev.env\" --test \"test/*.test.js\"",
-    "test:globalBrowser": "node --env-file=\".dev.env\" --test \"test/globalBrowser.test.js\""
-  },
-  "allowScripts": {
-    "registry-js@1.16.1": true,
-    "win-version-info@6.0.1": true,
-    "puppeteer@25.19.0": true
-  },
+  "keywords": [
+    "chrome",
+    "chromium",
+    "firefox",
+    "puppeteer",
+    "web-browser"
+  ],
   "dependencies": {
     "@cityssm/has-package": "^1.0.1",
     "@puppeteer/browsers": "^3.3.0",
@@ -68,7 +59,9 @@
   "optionalDependencies": {
     "@cityssm/web-browser-info": "^1.3.0"
   },
-  "engines": {
-    "node": ">=22.12.0"
+  "allowScripts": {
+    "registry-js@1.16.1": true,
+    "win-version-info@6.0.1": true,
+    "puppeteer@25.19.0": true
   }
 }
