@@ -1,6 +1,7 @@
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
+import process from 'node:process'
 import { debuglog } from 'node:util'
 
 import {
@@ -45,9 +46,16 @@ export async function refreshInstalledBrowserCache(): Promise<
     return []
   }
 
-  let tempInstalledBrowsers = await getInstalledBrowsers({
-    cacheDir: PUPPETEER_CACHE_DIR
-  })
+  let tempInstalledBrowsers: InstalledBrowser[]
+
+  try {
+    tempInstalledBrowsers = await getInstalledBrowsers({
+      cacheDir: PUPPETEER_CACHE_DIR
+    })
+  } catch (error) {
+    debug('Failed to get installed browsers: %O', error)
+    tempInstalledBrowsers = []
+  }
 
   // Filter out browsers with missing executable paths
   tempInstalledBrowsers = tempInstalledBrowsers.filter(
@@ -83,7 +91,7 @@ export async function getCachedChromeBrowser(
   if (chromeBrowser === undefined && shouldInstallIfNotFound) {
     await installChromeBrowser()
     await refreshInstalledBrowserCache()
-    return await getCachedChromeBrowser(false)
+    return getCachedChromeBrowser(false)
   }
 
   return chromeBrowser
@@ -109,7 +117,7 @@ export async function getCachedFirefoxBrowser(
   if (firefoxBrowser === undefined && shouldInstallIfNotFound) {
     await installFirefoxBrowser()
     await refreshInstalledBrowserCache()
-    return await getCachedFirefoxBrowser(false)
+    return getCachedFirefoxBrowser(false)
   }
 
   return firefoxBrowser
@@ -127,6 +135,6 @@ export async function getCachedBrowser(
   shouldInstallIfNotFound = false
 ): Promise<InstalledBrowser | undefined> {
   return browser === 'chrome'
-    ? await getCachedChromeBrowser(shouldInstallIfNotFound)
-    : await getCachedFirefoxBrowser(shouldInstallIfNotFound)
+    ? getCachedChromeBrowser(shouldInstallIfNotFound)
+    : getCachedFirefoxBrowser(shouldInstallIfNotFound)
 }

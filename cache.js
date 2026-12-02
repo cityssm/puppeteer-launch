@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import process from 'node:process';
 import { debuglog } from 'node:util';
 import { Browser, getInstalledBrowsers } from '@puppeteer/browsers';
 import { DEBUG_NAMESPACE } from './debug.config.js';
@@ -49,7 +50,7 @@ export async function getCachedChromeBrowser(shouldInstallIfNotFound = false) {
     if (chromeBrowser === undefined && shouldInstallIfNotFound) {
         await installChromeBrowser();
         await refreshInstalledBrowserCache();
-        return await getCachedChromeBrowser(false);
+        return getCachedChromeBrowser(false);
     }
     return chromeBrowser;
 }
@@ -67,7 +68,7 @@ export async function getCachedFirefoxBrowser(shouldInstallIfNotFound = false) {
     if (firefoxBrowser === undefined && shouldInstallIfNotFound) {
         await installFirefoxBrowser();
         await refreshInstalledBrowserCache();
-        return await getCachedFirefoxBrowser(false);
+        return getCachedFirefoxBrowser(false);
     }
     return firefoxBrowser;
 }
@@ -80,6 +81,6 @@ export async function getCachedFirefoxBrowser(shouldInstallIfNotFound = false) {
  */
 export async function getCachedBrowser(browser, shouldInstallIfNotFound = false) {
     return browser === 'chrome'
-        ? await getCachedChromeBrowser(shouldInstallIfNotFound)
-        : await getCachedFirefoxBrowser(shouldInstallIfNotFound);
+        ? getCachedChromeBrowser(shouldInstallIfNotFound)
+        : getCachedFirefoxBrowser(shouldInstallIfNotFound);
 }
