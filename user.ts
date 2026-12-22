@@ -1,39 +1,44 @@
 import hasPackage from '@cityssm/has-package'
-import type { InstalledWebBrowser } from '@cityssm/web-browser-info'
 
-let browsersLoaded = false
-let chromeBrowsers: InstalledWebBrowser[] = []
-let firefoxBrowsers: InstalledWebBrowser[] = []
+let areBrowsersLoaded = false
+
+let chromeBrowserPath = ''
+let firefoxBrowserPath = ''
 
 async function loadUserBrowsers(): Promise<void> {
-  if (browsersLoaded || !(await hasPackage('@cityssm/web-browser-info'))) {
+  if (areBrowsersLoaded || !(await hasPackage('@agent-infra/browser-finder'))) {
     return
   }
 
-  const { chromeWebBrowserTypes, getInstalledWebBrowsers } =
-    await import('@cityssm/web-browser-info')
+  // eslint-disable-next-line @typescript-eslint/naming-convention
+  const { BrowserFinder } = await import('@agent-infra/browser-finder')
+
+  const finder = new BrowserFinder()
 
   /*
    * Load Chrome first
    */
 
-  const fallbackChromeBrowsers = await getInstalledWebBrowsers(
-    chromeWebBrowserTypes,
-    // eslint-disable-next-line @typescript-eslint/no-magic-numbers
-    110
-  )
+  try {
+    const chromeBrowser = finder.findBrowser('chrome')
 
-  chromeBrowsers = fallbackChromeBrowsers
+    chromeBrowserPath = chromeBrowser.path
+  } catch {
+    // Ignore errors if Chrome is not found
+  }
 
   /*
    * Load Firefox
    */
 
-  const fallbackFirefoxBrowsers = await getInstalledWebBrowsers('firefox')
+  try {
+    const firefoxBrowser = finder.findBrowser('firefox')
+    firefoxBrowserPath = firefoxBrowser.path
+  } catch {
+    // Ignore errors if Firefox is not found
+  }
 
-  firefoxBrowsers = fallbackFirefoxBrowsers
-
-  browsersLoaded = true
+  areBrowsersLoaded = true
 }
 
 /**
@@ -42,8 +47,7 @@ async function loadUserBrowsers(): Promise<void> {
  */
 export async function getUserChromePath(): Promise<string | undefined> {
   await loadUserBrowsers()
-  const chromePath = chromeBrowsers[0]?.command
-  return chromePath
+  return chromeBrowserPath
 }
 
 /**
@@ -52,6 +56,5 @@ export async function getUserChromePath(): Promise<string | undefined> {
  */
 export async function getUserFirefoxPath(): Promise<string | undefined> {
   await loadUserBrowsers()
-  const firefoxPath = firefoxBrowsers[0]?.command
-  return firefoxPath
+  return firefoxBrowserPath
 }

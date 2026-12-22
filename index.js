@@ -81,11 +81,10 @@ export default async function launch(options = {}) {
         return browser;
     }
     catch (error) {
-        // debug(`Error launching browser: ${error}`)
         if (browserOrder.length > 0) {
             puppeteerOptions.browser = undefined;
             puppeteerOptions.executablePath = undefined;
-            return await launch({
+            return launch({
                 ...puppeteerOptions,
                 browserOrder
             });

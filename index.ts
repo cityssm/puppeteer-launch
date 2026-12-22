@@ -76,12 +76,14 @@ export default async function launch(
       if (firefoxPath !== undefined) {
         puppeteerOptions.executablePath = firefoxPath
       }
+
       puppeteerOptions.browser = 'firefox'
     } else if (browserToLoad === 'chrome-user') {
       const chromePath = await getUserChromePath()
       if (chromePath !== undefined) {
         puppeteerOptions.executablePath = chromePath
       }
+
       puppeteerOptions.browser = 'chrome'
     } else {
       puppeteerOptions.browser = browserToLoad
@@ -113,13 +115,11 @@ export default async function launch(
 
     return browser
   } catch (error) {
-    // debug(`Error launching browser: ${error}`)
-
     if (browserOrder.length > 0) {
       puppeteerOptions.browser = undefined
       puppeteerOptions.executablePath = undefined
 
-      return await launch({
+      return launch({
         ...puppeteerOptions,
         browserOrder
       })

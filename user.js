@@ -1,25 +1,35 @@
 import hasPackage from '@cityssm/has-package';
-let browsersLoaded = false;
-let chromeBrowsers = [];
-let firefoxBrowsers = [];
+let areBrowsersLoaded = false;
+let chromeBrowserPath = '';
+let firefoxBrowserPath = '';
 async function loadUserBrowsers() {
-    if (browsersLoaded || !(await hasPackage('@cityssm/web-browser-info'))) {
+    if (areBrowsersLoaded || !(await hasPackage('@agent-infra/browser-finder'))) {
         return;
     }
-    const { chromeWebBrowserTypes, getInstalledWebBrowsers } = await import('@cityssm/web-browser-info');
+    // eslint-disable-next-line @typescript-eslint/naming-convention
+    const { BrowserFinder } = await import('@agent-infra/browser-finder');
+    const finder = new BrowserFinder();
     /*
      * Load Chrome first
      */
-    const fallbackChromeBrowsers = await getInstalledWebBrowsers(chromeWebBrowserTypes, 
-    // eslint-disable-next-line @typescript-eslint/no-magic-numbers
-    110);
-    chromeBrowsers = fallbackChromeBrowsers;
+    try {
+        const chromeBrowser = finder.findBrowser('chrome');
+        chromeBrowserPath = chromeBrowser.path;
+    }
+    catch {
+        // Ignore errors if Chrome is not found
+    }
     /*
      * Load Firefox
      */
-    const fallbackFirefoxBrowsers = await getInstalledWebBrowsers('firefox');
-    firefoxBrowsers = fallbackFirefoxBrowsers;
-    browsersLoaded = true;
+    try {
+        const firefoxBrowser = finder.findBrowser('firefox');
+        firefoxBrowserPath = firefoxBrowser.path;
+    }
+    catch {
+        // Ignore errors if Firefox is not found
+    }
+    areBrowsersLoaded = true;
 }
 /**
  * Gets the path to the user's Chrome browser.
@@ -27,8 +37,7 @@ async function loadUserBrowsers() {
  */
 export async function getUserChromePath() {
     await loadUserBrowsers();
-    const chromePath = chromeBrowsers[0]?.command;
-    return chromePath;
+    return chromeBrowserPath;
 }
 /**
  * Gets the path to the user's Firefox browser.
@@ -36,6 +45,5 @@ export async function getUserChromePath() {
  */
 export async function getUserFirefoxPath() {
     await loadUserBrowsers();
-    const firefoxPath = firefoxBrowsers[0]?.command;
-    return firefoxPath;
+    return firefoxBrowserPath;
 }
