@@ -1,6 +1,6 @@
 {
   "name": "@cityssm/puppeteer-launch",
-  "version": "9.1.0",
+  "version": "9.2.0",
   "description": "Launch Puppeteer, falling back to system browsers when the cached ones aren't working or aren't available.",
   "license": "MIT",
   "repository": "github:cityssm/puppeteer-launch",
