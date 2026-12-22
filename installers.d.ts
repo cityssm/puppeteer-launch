@@ -14,7 +14,7 @@ export declare function installChromeBrowser(): Promise<void>;
  * Installs the Firefox browser for Puppeteer.
  */
 export declare function installFirefoxBrowser(): Promise<void>;
-export interface TestInstalledBrowserResult {
+export type TestInstalledBrowserResult = {
     /**
      * Whether the browser is installed and able to launch
      */
@@ -23,7 +23,7 @@ export interface TestInstalledBrowserResult {
      * Whether the installer was run
      */
     ranInstaller: boolean;
-}
+};
 /**
  * Tests if the specified browser is installed.
  * @param browserName - The name of the browser to test ('chrome' or 'firefox').

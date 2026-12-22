@@ -76,7 +76,7 @@ export async function installFirefoxBrowser(): Promise<void> {
   await installBrowser('firefox')
 }
 
-export interface TestInstalledBrowserResult {
+export type TestInstalledBrowserResult = {
   /**
    * Whether the browser is installed and able to launch
    */
@@ -136,7 +136,7 @@ export async function testInstalledBrowser(
 export async function testInstalledChromeBrowser(
   shouldInstallIfNotFound = false
 ): Promise<TestInstalledBrowserResult> {
-  return await testInstalledBrowser('chrome', shouldInstallIfNotFound)
+  return testInstalledBrowser('chrome', shouldInstallIfNotFound)
 }
 
 /**
@@ -147,5 +147,5 @@ export async function testInstalledChromeBrowser(
 export async function testInstalledFirefoxBrowser(
   shouldInstallIfNotFound = false
 ): Promise<TestInstalledBrowserResult> {
-  return await testInstalledBrowser('firefox', shouldInstallIfNotFound)
+  return testInstalledBrowser('firefox', shouldInstallIfNotFound)
 }

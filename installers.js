@@ -88,7 +88,7 @@ export async function testInstalledBrowser(browserName, shouldInstallIfNotAvaila
  * @returns A promise that resolves to an object containing the installation status and whether the installer was run.
  */
 export async function testInstalledChromeBrowser(shouldInstallIfNotFound = false) {
-    return await testInstalledBrowser('chrome', shouldInstallIfNotFound);
+    return testInstalledBrowser('chrome', shouldInstallIfNotFound);
 }
 /**
  * Tests if the Puppeteer Firefox browser is installed.
@@ -96,5 +96,5 @@ export async function testInstalledChromeBrowser(shouldInstallIfNotFound = false
  * @returns A promise that resolves to an object containing the installation status and whether the installer was run.
  */
 export async function testInstalledFirefoxBrowser(shouldInstallIfNotFound = false) {
-    return await testInstalledBrowser('firefox', shouldInstallIfNotFound);
+    return testInstalledBrowser('firefox', shouldInstallIfNotFound);
 }
